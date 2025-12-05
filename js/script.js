@@ -103,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
             email: formData.get('email')?.trim() || '',
             phone: formData.get('phone')?.trim() || '',
             service: formData.get('service')?.trim() || '',
+            paymentMethod: formData.get('paymentMethod')?.trim() || '',
             message: formData.get('message')?.trim() || '',
             source: form.dataset.formSource || 'unknown'
         };
@@ -216,7 +217,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 1,
             name: 'Army Cut',
             category: 'haircut',
-            price: 30,
+            price: 100,
             duration: 45,
             description: 'Classic military-style haircut with clean, sharp lines and professional finish.',
             image: 'Images/Haircut%20types/army%20cut.png'
@@ -225,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 2,
             name: 'Baby Haircut',
             category: 'haircut',
-            price: 25,
+            price: 100,
             duration: 30,
             description: 'Gentle and comfortable haircut service designed specifically for our youngest clients.',
             image: 'Images/Haircut%20types/baby%20haircut%201.png'
@@ -234,7 +235,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 3,
             name: 'Burst Fade',
             category: 'haircut',
-            price: 35,
+            price: 100,
             duration: 50,
             description: 'Modern fade style with a burst pattern that creates a unique, eye-catching look.',
             image: 'Images/Haircut%20types/burst%20fade.png'
@@ -243,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 4,
             name: 'Buzz Cut',
             category: 'haircut',
-            price: 25,
+            price: 100,
             duration: 30,
             description: 'Low-maintenance, uniform length cut that\'s perfect for a clean, classic look.',
             image: 'Images/Haircut%20types/buzz%20cut.png'
@@ -252,7 +253,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 5,
             name: 'Flat Top',
             category: 'haircut',
-            price: 35,
+            price: 100,
             duration: 45,
             description: 'Iconic flat top style with perfectly level top and tapered sides for a bold statement.',
             image: 'Images/Haircut%20types/flat%20top.png'
@@ -261,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 6,
             name: 'French Crop',
             category: 'haircut',
-            price: 32,
+            price: 100,
             duration: 40,
             description: 'Trendy French crop with textured top and faded sides for a modern, stylish appearance.',
             image: 'Images/Haircut%20types/french%20crop.png'
@@ -270,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 7,
             name: 'High Fade',
             category: 'haircut',
-            price: 35,
+            price: 100,
             duration: 45,
             description: 'High fade haircut that starts high on the sides for a dramatic, clean transition.',
             image: 'Images/Haircut%20types/high%20fade.png'
@@ -279,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 8,
             name: 'High Taper',
             category: 'haircut',
-            price: 32,
+            price: 100,
             duration: 40,
             description: 'High taper fade that gradually decreases in length from top to bottom for a smooth look.',
             image: 'Images/Haircut%20types/high%20taper.png'
@@ -288,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 9,
             name: 'Low Fade',
             category: 'haircut',
-            price: 35,
+            price: 100,
             duration: 45,
             description: 'Low fade that starts near the bottom for a subtle, professional appearance.',
             image: 'Images/Haircut%20types/low%20fade.png'
@@ -297,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 10,
             name: 'Low Taper',
             category: 'haircut',
-            price: 32,
+            price: 100,
             duration: 40,
             description: 'Low taper fade with a gradual transition that maintains more length on the sides.',
             image: 'Images/Haircut%20types/low%20taper.png'
@@ -306,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 11,
             name: 'Mid Fade',
             category: 'haircut',
-            price: 35,
+            price: 100,
             duration: 45,
             description: 'Versatile mid fade that starts in the middle, offering the perfect balance of style.',
             image: 'Images/Haircut%20types/mid%20fade.png'
@@ -315,7 +316,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 12,
             name: 'Mohawk',
             category: 'haircut',
-            price: 40,
+            price: 100,
             duration: 50,
             description: 'Bold mohawk style with a strip of longer hair down the center and shaved sides.',
             image: 'Images/Haircut%20types/mohawk.png'
@@ -324,7 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 13,
             name: 'Mullet',
             category: 'haircut',
-            price: 38,
+            price: 100,
             duration: 50,
             description: 'Retro mullet style with short front and sides, and longer hair in the back.',
             image: 'Images/Haircut%20types/mullet.png'
@@ -333,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 14,
             name: 'Trim',
             category: 'haircut',
-            price: 20,
+            price: 100,
             duration: 25,
             description: 'Quick trim to maintain your current style and keep your hair looking fresh.',
             image: 'Images/Haircut%20types/trim.png'
@@ -342,17 +343,41 @@ document.addEventListener('DOMContentLoaded', function() {
             id: 15,
             name: 'Two Block',
             category: 'haircut',
-            price: 35,
+            price: 100,
             duration: 45,
             description: 'Popular Korean-inspired two block cut with disconnected top and sides for a modern look.',
             image: 'Images/Haircut%20types/two%20block.png'
+        },
+        {
+            id: 16,
+            name: 'Beard Trim',
+            category: 'beard',
+            price: 100,
+            duration: 30,
+            description: 'Detailed line work, fades, and nourishing oils for a groomed beard.',
+            image: 'Images/Haircut%20types/beard%20trim.png'
+        },
+        {
+            id: 17,
+            name: 'Color & Tone',
+            category: 'color',
+            price: 150,
+            duration: 60,
+            description: 'Vibrant hues or subtle toning using professional-grade color systems.',
+            image: 'Images/Haircut%20types/color%20and%20tone.png'
+        },
+        {
+            id: 18,
+            name: 'Home Service',
+            category: 'home',
+            price: 500,
+            duration: 90,
+            description: 'VIP mobile setup brings our barbershop ritual straight to your door.',
+            image: 'Images/Haircut%20types/home%20service.png'
         }
     ];
 
-    const servicesData = baseServicesData.map(service => ({
-        ...service,
-        price: service.category === 'haircut' ? 100 : service.price
-    }));
+    const servicesData = baseServicesData;
 
     // DOM Elements
     const servicesGrid = document.getElementById('servicesGrid');
@@ -362,8 +387,42 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize the page
     if (window.location.pathname.includes('services.html')) {
-        displayServices(servicesData);
+        loadServicesFromFirebase();
         setupEventListeners();
+        
+        // Listen for services updates from admin panel
+        window.addEventListener('servicesUpdated', function(event) {
+            console.log('Services updated, refreshing display...');
+            displayServices(event.detail);
+        });
+    }
+
+    // Load services from Firebase or use defaults
+    function loadServicesFromFirebase() {
+        const firebaseServices = window.firebaseServices || {};
+        
+        // Try to load from Firebase first
+        if (firebaseServices.rtdb && firebaseServices.get) {
+            firebaseServices.get(firebaseServices.ref(firebaseServices.rtdb, 'services'))
+                .then((snapshot) => {
+                    const servicesData = snapshot.val();
+                    if (servicesData) {
+                        const loadedServices = Object.values(servicesData);
+                        displayServices(loadedServices);
+                    } else {
+                        // If no services in Firebase, use default services
+                        displayServices(servicesData);
+                    }
+                })
+                .catch((error) => {
+                    console.warn('Error loading services from Firebase:', error);
+                    // Use default services if Firebase fails
+                    displayServices(servicesData);
+                });
+        } else {
+            // Use default services if Firebase not available
+            displayServices(servicesData);
+        }
     }
 
     // Display services in the grid
@@ -378,18 +437,33 @@ document.addEventListener('DOMContentLoaded', function() {
         
         noResults.style.display = 'none';
         
-        servicesGrid.innerHTML = services.map(service => `
+        servicesGrid.innerHTML = services.map(service => {
+            // Determine icon for specific services
+            let iconHtml = '';
+            if (service.name === 'Beard Trim') {
+                iconHtml = '<i class="fas fa-cut" style="font-size: 3rem; color: #C084FC;"></i>';
+            } else if (service.name === 'Color & Tone') {
+                iconHtml = '<i class="fas fa-palette" style="font-size: 3rem; color: #22D3EE;"></i>';
+            } else if (service.name === 'Home Service') {
+                iconHtml = '<i class="fas fa-home" style="font-size: 3rem; color: #C084FC;"></i>';
+            } else {
+                // Use image for other services
+                iconHtml = `<img src="${service.image}" alt="${service.name}">`;
+            }
+            
+            return `
             <div class="service-card" data-category="${service.category}" data-price="${service.price}">
                 <div class="service-img">
-                    <img src="${service.image}" alt="${service.name}">
+                    ${iconHtml}
                 </div>
                 <h3>${service.name}</h3>
                 <p>${service.description}</p>
                 <div class="service-meta">
-                    <span class="price">$${service.price}</span>
+                    <span class="price">₱${service.price}</span>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     // Set up event listeners for search and filters
@@ -412,15 +486,40 @@ document.addEventListener('DOMContentLoaded', function() {
     function filterServices() {
         const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
         
-        const filteredServices = servicesData.filter(service => {
-            // Filter by search term
-            const matchesSearch = service.name.toLowerCase().includes(searchTerm) || 
-                                service.description.toLowerCase().includes(searchTerm);
-
-            return matchesSearch;
-        });
+        // Get current services from Firebase or use defaults
+        const firebaseServices = window.firebaseServices || {};
         
-        displayServices(filteredServices);
+        if (firebaseServices.rtdb && firebaseServices.get) {
+            firebaseServices.get(firebaseServices.ref(firebaseServices.rtdb, 'services'))
+                .then((snapshot) => {
+                    const servicesData = snapshot.val();
+                    const currentServices = servicesData ? Object.values(servicesData) : servicesData;
+                    const filteredServices = currentServices.filter(service => {
+                        // Filter by search term
+                        const matchesSearch = service.name.toLowerCase().includes(searchTerm) || 
+                                            service.description.toLowerCase().includes(searchTerm);
+                        return matchesSearch;
+                    });
+                    displayServices(filteredServices);
+                })
+                .catch(() => {
+                    // Use default services if Firebase fails
+                    const filteredServices = servicesData.filter(service => {
+                        const matchesSearch = service.name.toLowerCase().includes(searchTerm) || 
+                                            service.description.toLowerCase().includes(searchTerm);
+                        return matchesSearch;
+                    });
+                    displayServices(filteredServices);
+                });
+        } else {
+            // Use default services if Firebase not available
+            const filteredServices = servicesData.filter(service => {
+                const matchesSearch = service.name.toLowerCase().includes(searchTerm) || 
+                                    service.description.toLowerCase().includes(searchTerm);
+                return matchesSearch;
+            });
+            displayServices(filteredServices);
+        }
     }
 
     // Add animation on scroll
@@ -473,5 +572,148 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         });
+    });
+});
+
+// Admin Login Functions
+function openAdminLogin(event) {
+    event.preventDefault();
+    const modal = document.getElementById('adminLoginModal');
+    if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeAdminLogin() {
+    const modal = document.getElementById('adminLoginModal');
+    if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+        // Clear form
+        const form = document.getElementById('adminLoginForm');
+        const errorDiv = document.getElementById('adminLoginError');
+        if (form) form.reset();
+        if (errorDiv) errorDiv.classList.add('hidden');
+        
+        // Reset password visibility
+        const passwordInput = document.getElementById('adminPassword');
+        const passwordIcon = document.getElementById('passwordToggleIcon');
+        if (passwordInput && passwordIcon) {
+            passwordInput.type = 'password';
+            passwordIcon.classList.remove('fa-eye-slash');
+            passwordIcon.classList.add('fa-eye');
+        }
+    }
+}
+
+function togglePassword() {
+    const passwordInput = document.getElementById('adminPassword');
+    const passwordIcon = document.getElementById('passwordToggleIcon');
+    
+    if (passwordInput && passwordIcon) {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            passwordIcon.classList.remove('fa-eye');
+            passwordIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            passwordIcon.classList.remove('fa-eye-slash');
+            passwordIcon.classList.add('fa-eye');
+        }
+    }
+}
+
+// Admin Login Form Handler
+document.addEventListener('DOMContentLoaded', function() {
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const firebaseServices = window.firebaseServices || {};
+    
+    if (adminLoginForm) {
+        adminLoginForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            const errorDiv = document.getElementById('adminLoginError');
+            const submitButton = event.target.querySelector('button[type="submit"]');
+            
+            // Show loading state
+            submitButton.disabled = true;
+            submitButton.textContent = 'Signing in...';
+            if (errorDiv) errorDiv.classList.add('hidden');
+            
+            try {
+                // Check credentials
+                if (username === 'admin' && password === 'Admin777') {
+                    // Try to save to Firebase (but don't fail if permissions are denied)
+                    try {
+                        if (firebaseServices.rtdb && firebaseServices.push) {
+                            await firebaseServices.push(
+                                firebaseServices.ref(firebaseServices.rtdb, 'adminLogins'),
+                                {
+                                    username: username,
+                                    loginTime: firebaseServices.serverTimestamp(),
+                                    success: true
+                                }
+                            );
+                        }
+                    } catch (firebaseError) {
+                        console.warn('Firebase logging failed (permissions may need to be updated):', firebaseError);
+                        // Continue with login even if Firebase logging fails
+                    }
+                    
+                    // Set login session and redirect
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+                    window.location.href = 'admin.html';
+                } else {
+                    // Show error
+                    if (errorDiv) errorDiv.classList.remove('hidden');
+                    
+                    // Try to save failed attempt to Firebase (but don't fail if permissions are denied)
+                    try {
+                        if (firebaseServices.rtdb && firebaseServices.push) {
+                            await firebaseServices.push(
+                                firebaseServices.ref(firebaseServices.rtdb, 'adminLogins'),
+                                {
+                                    username: username,
+                                    loginTime: firebaseServices.serverTimestamp(),
+                                    success: false
+                                }
+                            );
+                        }
+                    } catch (firebaseError) {
+                        console.warn('Firebase logging failed (permissions may need to be updated):', firebaseError);
+                        // Continue with error display even if Firebase logging fails
+                    }
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                if (errorDiv) errorDiv.classList.remove('hidden');
+            } finally {
+                // Reset button state
+                submitButton.disabled = false;
+                submitButton.textContent = 'Sign In';
+            }
+        });
+    }
+    
+    // Close modal when clicking outside
+    const modal = document.getElementById('adminLoginModal');
+    if (modal) {
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeAdminLogin();
+            }
+        });
+    }
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeAdminLogin();
+        }
     });
 });

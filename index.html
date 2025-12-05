@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jay-R Barbershop - Premium Grooming Services</title>
+    <link rel="icon" type="image/jpeg" href="Images/bgbarber.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -77,11 +78,15 @@
                         <li><a href="about.html" class="hover:text-brand-secondary transition">About</a></li>
                         <li><a href="services.html" class="hover:text-brand-secondary transition">Services</a></li>
                         <li><a href="testimonials.html" class="hover:text-brand-secondary transition">Testimonials</a></li>
+                        <li><a href="live-status.html" class="hover:text-brand-secondary transition">Live Status</a></li>
                         <li><a href="contact.html" class="hover:text-brand-secondary transition">Contact</a></li>
                     </ul>
                 </nav>
 
-                <a href="contact.html" class="hidden rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:scale-[1.02] lg:inline-flex">Visit the Shop</a>
+                <div class="flex gap-3">
+                    <a href="admin.html" class="hidden rounded-full border border-white/20 px-5 py-2 text-sm font-semibold text-white/80 transition hover:border-brand-secondary hover:text-brand-secondary lg:inline-flex" onclick="openAdminLogin(event)">Admin</a>
+                    <a href="contact.html" class="hidden rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:scale-[1.02] lg:inline-flex">Visit the Shop</a>
+                </div>
 
                 <div class="menu-toggle absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-brand-secondary hover:text-brand-secondary lg:hidden">
                     <i class="fas fa-bars text-xl"></i>
@@ -328,6 +333,47 @@
                 <p class="text-xs text-white/40">© 2025 Jay-R Barbershop. All rights reserved.</p>
             </div>
         </footer>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="relative mx-auto max-w-md w-full mx-4">
+            <div class="rounded-3xl border border-white/10 bg-slate-900/95 p-8 shadow-2xl shadow-black/40 backdrop-blur-lg">
+                <button onclick="closeAdminLogin()" class="absolute right-6 top-6 text-white/60 hover:text-white transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                
+                <div class="text-center mb-8">
+                    <div class="mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center mb-4">
+                        <i class="fas fa-user-shield text-2xl text-white"></i>
+                    </div>
+                    <h2 class="font-display text-2xl text-white">Admin Login</h2>
+                    <p class="mt-2 text-sm text-white/60">Enter your credentials to access admin panel</p>
+                </div>
+
+                <form id="adminLoginForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-white/80 mb-2">Username</label>
+                        <input type="text" id="adminUsername" required class="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 focus:border-brand-secondary focus:outline-none" placeholder="Enter username">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-white/80 mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="adminPassword" required class="w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 pr-12 text-white placeholder:text-white/40 focus:border-brand-secondary focus:outline-none" placeholder="Enter password">
+                            <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition">
+                                <i id="passwordToggleIcon" class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="adminLoginError" class="hidden rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                        Invalid credentials. Please try again.
+                    </div>
+                    <button type="submit" class="w-full rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary px-6 py-3 font-semibold text-white shadow-glow transition hover:translate-y-[-2px]">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <script type="module" src="js/firebase-init.js"></script>

@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-analytics.js";
-import { getDatabase, ref, push, serverTimestamp as rtdbTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+import { getDatabase, ref, push, get, set, serverTimestamp as rtdbTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyC9VKgQhcHp5DCSiaHszyGWcXnTt7Acv7w",
@@ -21,6 +21,8 @@ window.firebaseServices = {
     rtdb,
     ref,
     push,
+    get,
+    set,
     serverTimestamp: rtdbTimestamp
 };
 

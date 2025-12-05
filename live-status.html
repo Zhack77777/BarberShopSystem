@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Status - Jay-R Barbershop</title>
+    <link rel="icon" type="image/jpeg" href="Images/bgbarber.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-primary': '#C084FC',
+                        'brand-secondary': '#22D3EE',
+                        'brand-deep': '#0F172A'
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    },
+                    boxShadow: {
+                        glow: '0 25px 80px rgba(192, 132, 252, 0.35)'
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: 0, transform: 'translateY(30px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' }
+                        },
+                        'pulse-slow': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.8 }
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up .9s ease-out forwards',
+                        'pulse-slow': 'pulse-slow 3s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-body antialiased">
+    <div class="relative min-h-screen overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+        <div class="pointer-events-none absolute inset-0">
+            <div class="absolute -top-32 left-10 h-72 w-72 rounded-full bg-brand-primary/30 blur-[130px]"></div>
+            <div class="absolute top-32 right-0 h-80 w-80 rounded-full bg-brand-secondary/20 blur-[150px]"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-900/80 backdrop-blur">
+            <div class="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+                <div class="flex items-center gap-3">
+                    <div class="relative h-12 w-12 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+                        <img src="Images/bgbarber.jpg" alt="Jay-R Barbershop logo" class="h-full w-full object-cover" />
+                        <span class="pointer-events-none absolute inset-0 rounded-2xl border border-white/20"></span>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.4em] text-white/70">Jay-R</p>
+                        <p class="font-display text-lg">Barbershop</p>
+                    </div>
+                </div>
+
+                <div class="menu-toggle flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-brand-secondary hover:text-brand-secondary lg:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </div>
+
+                <nav class="relative w-full lg:w-auto lg:static">
+                    <ul class="nav-links fixed left-4 right-4 top-24 z-40 hidden flex-col gap-6 rounded-2xl border border-white/10 bg-slate-900/95 px-6 py-5 text-sm font-medium uppercase tracking-[0.2em] text-white/70 shadow-lg shadow-black/40 backdrop-blur-lg transition-all duration-300 lg:static lg:flex lg:w-auto lg:flex-row lg:border-none lg:bg-transparent lg:px-0 lg:py-0 lg:text-white/80 lg:shadow-none">
+                        <li><a href="index.html" class="hover:text-brand-secondary transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-brand-secondary transition">About</a></li>
+                        <li><a href="services.html" class="hover:text-brand-secondary transition">Services</a></li>
+                        <li><a href="testimonials.html" class="hover:text-brand-secondary transition">Testimonials</a></li>
+                        <li><a href="live-status.html" class="text-brand-secondary">Live Status</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-secondary transition">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <a href="contact.html" class="hidden rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:scale-[1.02] lg:inline-flex">Visit the Shop</a>
+            </div>
+        </header>
+
+        <main>
+            <section class="relative isolate overflow-hidden">
+                <div class="mx-auto max-w-4xl px-6 py-20">
+                    <div class="text-center mb-12">
+                        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.3em] text-brand-secondary animate-fade-in-up" style="animation-delay: .05s">Real-time Status</span>
+                        <h1 class="mt-6 font-display text-4xl leading-tight text-white sm:text-5xl animate-fade-in-up" style="animation-delay: .1s">Shop Live Status</h1>
+                        <p class="mt-4 text-white/70 animate-fade-in-up" style="animation-delay: .15s">Check our current availability and book your visit</p>
+                    </div>
+
+                    <!-- Live Status Display -->
+                    <div class="rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-black/10 backdrop-blur-lg animate-fade-in-up" style="animation-delay: .2s">
+                        <div class="text-center">
+                            <div class="mb-8">
+                                <div id="statusIndicator" class="inline-flex items-center gap-3 rounded-full border px-8 py-4 text-2xl font-semibold animate-pulse-slow">
+                                    <span id="statusDot" class="h-6 w-6 rounded-full"></span>
+                                    <span id="statusText">Loading...</span>
+                                </div>
+                            </div>
+
+                            <div id="statusDetails" class="space-y-6">
+                                <!-- Status message -->
+                                <div id="statusMessageContainer" class="hidden">
+                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                                        <p id="statusMessage" class="text-white/80"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Available seats -->
+                                <div id="availableSeatsContainer" class="hidden">
+                                    <div class="flex items-center justify-center gap-4">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fas fa-chair text-2xl text-brand-secondary"></i>
+                                            <span class="text-lg text-white/80">Available Seats:</span>
+                                            <span id="seatCount" class="text-2xl font-bold text-brand-secondary">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Last updated -->
+                                <div>
+                                    <p class="text-sm text-white/50">
+                                        <i class="fas fa-clock mr-2"></i>
+                                        Last updated: <span id="lastUpdated">Just now</span>
+                                    </p>
+                                </div>
+
+                                <!-- Action buttons -->
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+                                    <a href="contact.html" class="rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary px-8 py-3 font-semibold text-white shadow-glow transition hover:translate-y-[-2px]">
+                                        <i class="fas fa-phone mr-2"></i>Call Now
+                                    </a>
+                                    <a href="services.html" class="rounded-full border border-white/20 px-8 py-3 font-semibold text-white/80 transition hover:border-brand-secondary hover:text-brand-secondary">
+                                        <i class="fas fa-cut mr-2"></i>View Services
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Loading state -->
+                            <div id="loadingState" class="text-center py-8">
+                                <i class="fas fa-spinner fa-spin text-3xl text-brand-secondary mb-4"></i>
+                                <p class="text-white/60">Loading current status...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Information -->
+                    <div class="mt-12 grid gap-6 md:grid-cols-2">
+                        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="h-10 w-10 rounded-full bg-green-500/20 flex items-center justify-center">
+                                    <i class="fas fa-check text-green-400"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-white">Open</h3>
+                            </div>
+                            <p class="text-white/70">We're accepting customers and ready to serve you. Walk-ins welcome!</p>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="h-10 w-10 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                                    <i class="fas fa-clock text-yellow-400"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-white">Busy</h3>
+                            </div>
+                            <p class="text-white/70">Limited availability. You might experience a short wait.</p>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="h-10 w-10 rounded-full bg-red-500/20 flex items-center justify-center">
+                                    <i class="fas fa-times text-red-400"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-white">Closed</h3>
+                            </div>
+                            <p class="text-white/70">We're currently closed. Please check back during business hours.</p>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="h-10 w-10 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                    <i class="fas fa-coffee text-blue-400"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold text-white">Away</h3>
+                            </div>
+                            <p class="text-white/70">Staff is temporarily away. We'll be back shortly!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="border-t border-white/10 bg-slate-950/80">
+            <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                    <p class="text-sm uppercase tracking-[0.4em] text-white/50">Jay-R Barbershop</p>
+                    <p class="mt-3 text-lg text-white/80">Your style, our passion. Classic craft meets modern flow.</p>
+                </div>
+                <ul class="flex flex-wrap gap-4 text-sm text-white/60">
+                    <li><a href="index.html" class="hover:text-brand-secondary">Home</a></li>
+                    <li><a href="about.html" class="hover:text-brand-secondary">About</a></li>
+                    <li><a href="services.html" class="hover:text-brand-secondary">Services</a></li>
+                    <li><a href="testimonials.html" class="hover:text-brand-secondary">Testimonials</a></li>
+                    <li><a href="live-status.html" class="text-brand-secondary">Live Status</a></li>
+                    <li><a href="contact.html" class="hover:text-brand-secondary">Contact</a></li>
+                </ul>
+                <p class="text-xs text-white/40">© 2025 Jay-R Barbershop. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="js/firebase-init.js"></script>
+    <script src="js/live-status.js"></script>
+</body>
+</html>
